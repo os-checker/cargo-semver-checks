@@ -406,10 +406,10 @@ fn run_cargo_doc(
     // We don't want rustc to fail that check if the user has set `RUSTFLAGS="-Dwarnings"` here.
     // This fixes: https://github.com/obi1kenobi/cargo-semver-checks/issues/589
     let rustflags = if !prior_rustflags.is_empty() {
-        prior_rustflags.push_str(" --cap-lints=allow");
+        prior_rustflags.push_str(" --cap-lints=warn");
         std::borrow::Cow::Owned(prior_rustflags)
     } else {
-        std::borrow::Cow::Borrowed("--cap-lints=allow")
+        std::borrow::Cow::Borrowed("--cap-lints=warn")
     };
 
     // Ensure we preserve `RUSTDOCFLAGS` if they are set.
